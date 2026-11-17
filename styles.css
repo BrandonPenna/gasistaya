@@ -6,7 +6,7 @@
     3. Botones y enlaces          14. Páginas internas de una pantalla
     4. Header y menú              15. Páginas de servicio
     5. Hero del inicio            16. Footer
-    6. Alerta de gas              17. Contacto fijo (burbuja y barra)
+    6. Urgencias: gas y agua      17. Contacto fijo (burbuja y barra)
     7. Secciones y títulos        18. Cartel de agradecimiento
     8. Tarjetas de servicios      19. Animación de aparición
     9. Opiniones                  20. Responsive
@@ -90,7 +90,7 @@ body {
 
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
-h1, h2, h3 { font-family: var(--font-heading); line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.02em; text-wrap: balance; }
+h1, h2, h3, h4 { font-family: var(--font-heading); line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.02em; text-wrap: balance; }
 p { margin: 0 0 1em; }
 
 .container { width: min(1140px, 100% - 32px); margin-inline: auto; }
@@ -236,6 +236,7 @@ p { margin: 0 0 1em; }
   padding: 6px 0;
   font-weight: 600;
   font-size: 1.02rem;
+  white-space: nowrap; /* "Cómo trabajamos" nunca se parte en dos renglones */
   color: #fff;
   transition: color .3s ease, transform .3s ease, text-shadow .3s ease;
 }
@@ -466,12 +467,18 @@ p { margin: 0 0 1em; }
   100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
 }
 
+/* Título en dos renglones: los dos oficios (gas en naranja, plomería en celeste) y debajo la urgencia.
+   El tamaño acompaña al ancho de la pantalla para que el primer renglón entre entero. */
 .hero__title {
   font-weight: 900;
-  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
   letter-spacing: -.3px;
 }
-.hero__title .gradient-text { display: block; }
+.hero__title-main,
+.hero__title-sub { display: block; }
+/* Si no entran lado a lado, "y plomero" baja entero al renglón siguiente */
+.hero__title .gradient-text { display: inline-block; white-space: nowrap; }
+.hero__title-sub { margin-top: .3em; font-size: .72em; font-weight: 800; color: var(--text); }
 
 .hero__subtitle {
   font-size: clamp(1.05rem, 1.6vw, 1.2rem);
@@ -503,94 +510,92 @@ p { margin: 0 0 1em; }
 .trust .icon--star { color: var(--yellow); }
 .trust__rating { flex-basis: 100%; }
 
-/* ---------- 6. Alerta de gas ---------- */
-.alert-band {
+/* ---------- 6. Urgencias: gas y agua ---------- */
+/* Dos paneles iguales: qué hacer ante una pérdida de gas (rojo) y ante una de agua (azul) */
+.urgency { padding: 8px 0 44px; }
+.urgency__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.urgency__panel {
   position: relative;
-  background: linear-gradient(100deg, #b3140c 0%, #e0300f 55%, #ff6a1f 100%);
-  box-shadow: 0 10px 40px rgba(224, 48, 15, .35);
   overflow: hidden;
+  display: flex; flex-direction: column; gap: 20px;
+  padding: 32px 28px 28px;
+  border-radius: var(--radius);
 }
-/* Franjas de advertencia arriba y abajo */
-.alert-band::before,
-.alert-band::after {
+.urgency__panel--gas { background: linear-gradient(135deg, #a8130b 0%, #d92c0f 60%, #f0551a 100%); }
+.urgency__panel--water { background: linear-gradient(135deg, #0a3a7a 0%, #0d5cae 60%, #1379d0 100%); }
+/* Franja de advertencia arriba de cada panel */
+.urgency__panel::before {
   content: "";
-  position: absolute; left: 0; right: 0;
+  position: absolute; inset: 0 0 auto;
   height: 6px;
   background: repeating-linear-gradient(-45deg, var(--yellow) 0 14px, #111 14px 28px);
 }
-.alert-band::before { top: 0; }
-.alert-band::after { bottom: 0; }
-
-.alert-band__inner {
-  display: flex; align-items: center; gap: 24px;
-  padding-block: 30px;
+.urgency__panel--water::before {
+  background: repeating-linear-gradient(-45deg, #d9f1ff 0 14px, #062a57 14px 28px);
 }
-.alert-band__icon {
+
+.urgency__head { display: flex; align-items: center; gap: 16px; }
+.urgency__icon {
   flex-shrink: 0;
-  width: 64px; height: 64px;
+  width: 52px; height: 52px;
   display: grid; place-items: center;
   border-radius: 50%;
   background: var(--yellow);
   color: #111;
-  animation: alert-pulse 1.8s infinite;
 }
-.alert-band__icon .icon { width: 34px; height: 34px; }
-@keyframes alert-pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(255, 194, 26, .8); }
-  70%  { box-shadow: 0 0 0 16px rgba(255, 194, 26, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(255, 194, 26, 0); }
+.urgency__panel--water .urgency__icon { background: #fff; color: #0d5cae; }
+.urgency__icon .icon { width: 28px; height: 28px; }
+
+.urgency__kicker {
+  margin: 0 0 4px;
+  font: 800 .76rem/1 var(--font);
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--yellow);
+}
+.urgency__panel--water .urgency__kicker { color: #bfe6ff; }
+.urgency__title {
+  margin: 0;
+  font: 800 clamp(1.25rem, 2vw, 1.5rem)/1.15 var(--font-heading);
+  color: #fff;
 }
 
-.alert-band__body { flex: 1; }
-.alert-band__title {
-  font: 900 clamp(1.3rem, 2.4vw, 1.75rem)/1.15 var(--font-heading);
-  color: #fff;
-  margin-bottom: 12px;
-  text-transform: uppercase;
-  letter-spacing: .3px;
-}
-.alert-band__highlight {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 2px 12px;
-  border-radius: 8px;
-  background: #111;
-  color: var(--yellow);
-  transform: rotate(-2deg);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
-}
-.alert-band__steps {
+/* Pasos: una lista pareja, un paso por renglón */
+.urgency__steps {
   list-style: none; padding: 0; margin: 0;
-  display: flex; flex-wrap: wrap; gap: 8px 10px;
+  display: grid; gap: 8px;
 }
-.alert-band__steps li {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 6px 14px 6px 6px;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, .25);
+.urgency__steps li {
+  display: flex; align-items: center; gap: 12px;
+  padding: 9px 14px 9px 9px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, .22);
   color: #fff;
   font-weight: 600;
-  font-size: .92rem;
+  font-size: .95rem;
+  line-height: 1.3;
 }
-.alert-band__steps span {
-  width: 22px; height: 22px;
+.urgency__steps span {
+  flex-shrink: 0;
+  width: 26px; height: 26px;
   display: grid; place-items: center;
   border-radius: 50%;
   background: #fff;
   color: #c4190d;
-  font-size: .78rem; font-weight: 800;
+  font-size: .82rem; font-weight: 800;
 }
+.urgency__panel--water .urgency__steps span { color: #0d5cae; }
 
-.alert-band__btn {
-  flex-shrink: 0;
-  background: #111;
-  color: var(--yellow);
-  border: 2px solid var(--yellow);
-  text-transform: uppercase;
-  letter-spacing: .5px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .45);
+/* Botón a lo ancho, en el color de cada panel */
+.urgency__btn {
+  margin-top: auto;
+  background: var(--yellow);
+  color: #111;
+  letter-spacing: .3px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .3);
 }
-.alert-band__btn:hover { background: var(--yellow); color: #111; }
+.urgency__btn:hover { filter: brightness(1.07); }
+.urgency__panel--water .urgency__btn { background: #fff; color: #0a3a7a; }
 
 /* ---------- 7. Secciones y títulos ---------- */
 .section { padding: 100px 0; }
@@ -650,7 +655,7 @@ p { margin: 0 0 1em; }
   border-color: rgba(47, 180, 255, .45);
   box-shadow: var(--shadow), 0 0 24px rgba(47, 180, 255, .15);
 }
-.card h3 { font-size: 1.1rem; }
+.card h3, .card h4 { font-size: 1.1rem; }
 .card p { color: var(--muted); font-size: .95rem; margin: 0; }
 
 .card__icon {
@@ -665,8 +670,8 @@ p { margin: 0 0 1em; }
 
 /* Tarjeta con enlace: toda la tarjeta es clickeable */
 .card--link { position: relative; }
-.card--link h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
-.card--link h3 a:focus-visible { outline: none; }
+.card--link :is(h3, h4) a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.card--link :is(h3, h4) a:focus-visible { outline: none; }
 .card--link:has(a:focus-visible) { outline: 2px solid var(--orange); outline-offset: 3px; }
 /* Flechita que indica que lleva a otra página */
 .card--link::after {
@@ -682,6 +687,35 @@ p { margin: 0 0 1em; }
 .card--water.card--link:hover::after { border-color: var(--blue); }
 
 #servicios .eyebrow { margin-bottom: 14px; }
+
+/* Servicios del inicio en dos bloques: gas y plomería */
+.service-group { scroll-margin-top: 20px; }
+.service-group + .service-group { margin-top: 48px; }
+.service-group__title {
+  display: flex; align-items: center; gap: 12px;
+  margin: 0 0 18px;
+  font-size: 1.3rem; font-weight: 800;
+}
+.service-group__title .card__icon { width: 40px; height: 40px; border-radius: 12px; margin: 0; }
+.service-group__title .card__icon .icon { width: 22px; height: 22px; }
+.service-group__text { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.service-group__title small {
+  font: 600 .78rem var(--font);
+  letter-spacing: .08em; text-transform: uppercase;
+  color: var(--orange);
+}
+.service-group--water .service-group__title small { color: var(--blue); }
+/* Línea que completa el renglón del título */
+.service-group__title::after {
+  content: "";
+  flex: 1; height: 1px;
+  background: linear-gradient(90deg, rgba(255, 154, 31, .45), transparent);
+}
+.service-group--water .service-group__title::after { background: linear-gradient(90deg, rgba(47, 180, 255, .45), transparent); }
+
+/* Enlaces a las páginas del bloque que no tienen tarjeta; cada enlace usa .tag */
+.more-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+.service-group--water .tag:hover { border-color: var(--blue); color: var(--blue); }
 
 /* ---------- 9. Opiniones ---------- */
 .rating {
@@ -1269,31 +1303,38 @@ p { margin: 0 0 1em; }
 .no-js .reveal { opacity: 1; transform: none; }
 
 /* ---------- 20. Responsive ---------- */
-/* Escritorio: al tocar "Servicios" en el menú, la sección entra completa en la pantalla */
+/* Escritorio: tarjetas de servicios compactas, para que cada bloque (gas, plomería) entre en la pantalla */
 @media (min-width: 861px) {
-  #servicios {
-    min-height: calc(100vh - var(--header-h));
-    min-height: calc(100svh - var(--header-h));
-    display: flex;
-    align-items: center;
-    padding: 32px 0;
-  }
-  #servicios .section__head { margin-bottom: 28px; }
+  #servicios { padding: 64px 0 72px; }
+  #servicios .section__head { margin-bottom: 36px; }
   #servicios .eyebrow { margin-bottom: 10px; }
   #servicios .section__head h2 { margin-bottom: .3em; }
   #servicios .section__head p { margin: 0; }
   #servicios .grid { gap: 16px; }
   #servicios .card { padding: 18px 20px; }
-  #servicios .card__icon { width: 42px; height: 42px; border-radius: 12px; margin-bottom: 12px; }
-  #servicios .card__icon .icon { width: 22px; height: 22px; }
-  #servicios .card h3 { font-size: 1rem; margin-bottom: 4px; }
+  #servicios .card .card__icon { width: 42px; height: 42px; border-radius: 12px; margin-bottom: 12px; }
+  #servicios .card .card__icon .icon { width: 22px; height: 22px; }
+  #servicios .card h4 { font-size: 1rem; margin-bottom: 4px; }
   #servicios .card p { font-size: .88rem; line-height: 1.45; }
 }
 
-/* Pantallas medianas: con 4 links en el menú se achica el espacio */
-@media (min-width: 861px) and (max-width: 1100px) {
-  .nav { gap: 22px; }
+/* Pantallas medianas: con 5 links en el menú se achica el espacio */
+@media (min-width: 861px) and (max-width: 1240px) {
+  .nav { gap: 20px; }
   .nav a { font-size: .95rem; }
+}
+
+/* Tablets angostas: el menú usa todo el espacio entre el logo y el botón, y se junta un poco más */
+@media (min-width: 861px) and (max-width: 1000px) {
+  .header__inner { grid-template-columns: auto 1fr auto; gap: 16px; }
+  .nav { justify-content: center; gap: 14px; }
+  .nav a { font-size: .92rem; }
+}
+
+/* Inicio en tablets: la columna del texto es angosta y WhatsApp y Llamar no entran lado a lado
+   sin partir el texto, así que los tres botones van uno debajo del otro */
+@media (min-width: 861px) and (max-width: 1140px) {
+  .hero .hero__actions { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 1000px) {
@@ -1342,9 +1383,13 @@ p { margin: 0 0 1em; }
   .hero__actions, .trust { justify-content: center; }
   .trust__rating { justify-content: center; }
 
-  /* Alerta de gas */
-  .alert-band__inner { flex-direction: column; text-align: center; }
-  .alert-band__steps { justify-content: center; }
+  /* Urgencias: un panel debajo del otro */
+  .urgency { padding: 0 0 32px; }
+  .urgency__inner { grid-template-columns: 1fr; gap: 16px; }
+  .urgency__panel { padding: 28px 18px 20px; gap: 16px; }
+  .service-group__title { font-size: 1.15rem; }
+  .service-group__text { flex-direction: column; }
+  .service-group__title::after { display: none; }
 
   /* Grillas y espacios */
   .steps { grid-template-columns: 1fr; }
@@ -1375,6 +1420,17 @@ p { margin: 0 0 1em; }
 
 @media (max-width: 560px) {
   .grid--services, .features { grid-template-columns: 1fr; }
+  /* Servicios en renglones bajos (ícono a la izquierda, texto al lado): entra un bloque entero en la pantalla */
+  .grid--services { gap: 10px; }
+  .grid--services .card {
+    display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 14px;
+    padding: 12px 38px 12px 12px;
+  }
+  .grid--services .card__icon { grid-row: span 2; width: 46px; height: 46px; border-radius: 12px; margin: 0; }
+  .grid--services .card__icon .icon { width: 23px; height: 23px; }
+  .grid--services .card h4 { align-self: end; margin: 0 0 2px; font-size: 1.02rem; }
+  .grid--services .card p { align-self: start; font-size: .88rem; line-height: 1.4; }
+  .grid--services .card--link::after { top: calc(50% - 4px); right: 18px; }
   .form { padding: 22px; }
   .footer__inner { grid-template-columns: 1fr; justify-items: center; text-align: center; }
   .footer__brand, .footer__nav { justify-self: center; text-align: center; }
@@ -1390,6 +1446,12 @@ p { margin: 0 0 1em; }
 
 @media (max-width: 374px) {
   .status { font-size: .64rem; gap: 8px; }
+  /* Celulares angostos: los renglones de servicios se ajustan un poco más */
+  .grid--services .card { column-gap: 10px; padding: 10px 30px 10px 10px; }
+  .grid--services .card__icon { width: 40px; height: 40px; }
+  .grid--services .card h4 { font-size: .96rem; }
+  .grid--services .card p { font-size: .82rem; }
+  .grid--services .card--link::after { right: 14px; }
 }
 
 /* ---------- 21. Movimiento reducido ---------- */

@@ -20,8 +20,29 @@
   const WA_NUMBER = "5492235054579";
   const WA_DEFAULT_MSG = "Hola GasistaYa, quería hacer una consulta.";
 
-  const waLink = (msg) =>
-    `https://wa.me/${WA_NUMBER}${msg ? `?text=${encodeURIComponent(msg)}` : ""}`;
+  // Visitas que llegan desde un anuncio de Google: el mensaje lo aclara, para saber qué contactos
+  // trae la publicidad. Google agrega alguno de estos parámetros a la dirección de la página.
+  const AD_PARAMS = ["gclid", "gbraid", "wbraid"];
+  const AD_NOTE = "(Los vi en un anuncio de Google)";
+  const AD_KEY = "gasistaya-anuncio";
+
+  const cameFromAd = () => {
+    const query = new URLSearchParams(window.location.search);
+    const landedFromAd = AD_PARAMS.some((param) => query.has(param));
+    // Se recuerda durante la visita: al pasar a otra página el parámetro ya no está en la dirección
+    try {
+      if (landedFromAd) sessionStorage.setItem(AD_KEY, "1");
+      return landedFromAd || sessionStorage.getItem(AD_KEY) === "1";
+    } catch {
+      return landedFromAd; // almacenamiento bloqueado (por ejemplo, navegación privada)
+    }
+  };
+  const fromAd = cameFromAd();
+
+  const waLink = (msg) => {
+    const text = msg && fromAd ? `${msg}\n${AD_NOTE}` : msg;
+    return `https://wa.me/${WA_NUMBER}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+  };
 
   // Cada enlace .js-wa abre el chat con el mensaje de su data-msg (o el genérico)
   document.querySelectorAll(".js-wa").forEach((el) => {
