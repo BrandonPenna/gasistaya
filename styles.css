@@ -858,11 +858,13 @@ p { margin: 0 0 1em; }
 .features {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
 }
+/* Centradas como los pasos de arriba, con la línea naranja arriba para que la fila quede pareja */
 .feature {
   padding: 22px;
-  border-left: 3px solid var(--orange);
+  text-align: center;
+  border-top: 3px solid var(--orange);
   background: rgba(255, 255, 255, .02);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
 }
 .feature strong {
   display: block;
